@@ -1,78 +1,53 @@
-# Shopify App Template - Extension only
+# product-media-auditor
 
-This is a template for building an [extension-only Shopify app](https://shopify.dev/docs/apps/build/app-extensions/build-extension-only-app). It contains the basics for building a Shopify app that uses only app extensions.
+A Shopify App Home UI extension that scans a store's product catalog and surfaces products with fewer than a configurable number of images. Built with Preact and Polaris web components — no backend required.
 
-This template doesn't include a server or the ability to embed a page in the Shopify Admin. If you want either of these capabilities, choose the [Remix app template](https://github.com/Shopify/shopify-app-template-remix) instead.
+## What it does
 
-Whether you choose to use this template or another one, you can use your preferred package manager and the Shopify CLI with [these steps](#installing-the-template).
+- Queries the Admin GraphQL API via the `shopify:` protocol (session token injected by the extension runtime)
+- Paginates through the full product catalog using cursor-based pagination
+- Filters to `IMAGE` mediaContentType only
+- Displays flagged products in a table with a direct link to each product's media tab in the Shopify admin
+- Configurable minimum image threshold (1–5) via a dropdown
 
-## Benefits
+## Requirements
 
-Shopify apps are built on a variety of Shopify tools to create a great merchant experience. The [create an app](https://shopify.dev/docs/apps/getting-started/create) tutorial in our developer documentation will guide you through creating a Shopify app.
+- Node.js 18+
+- Shopify CLI: `npm install -g @shopify/cli`
+- A Shopify Partner account with an app created in the Partner Dashboard
 
-This app template does little more than install the CLI and scaffold a repository.
+## Deployment
 
-## Getting started
+**1. Create an app in the Shopify Partner Dashboard**
 
-### Requirements
+Go to [partners.shopify.com](https://partners.shopify.com), create a new app, and copy the client ID from the app settings.
 
-1. You must [download and install Node.js](https://nodejs.org/en/download/) if you don't already have it.
-1. You must [create a Shopify partner account](https://partners.shopify.com/signup) if you don’t have one.
-1. You must create a store for testing if you don't have one, either a [development store](https://help.shopify.com/en/partners/dashboard/development-stores#create-a-development-store) or a [Shopify Plus sandbox store](https://help.shopify.com/en/partners/dashboard/managing-stores/plus-sandbox-store).
+**2. Set your client ID**
 
-### Installing the template
+In `shopify.app.toml`, replace the placeholder with your real client ID:
 
-This template can be installed using your preferred package manager:
-
-Using yarn:
-
-```shell
-yarn create @shopify/app
+```toml
+client_id = "YOUR_CLIENT_ID_HERE"
 ```
 
-Using npm:
+**3. Install dependencies**
 
 ```shell
-npm init @shopify/app@latest
+npm install
 ```
 
-Using pnpm:
+**4. Deploy**
 
 ```shell
-pnpm create @shopify/app@latest
+shopify app deploy
 ```
 
-This will clone the template and install the required dependencies.
+This will push the extension to your app and prompt you to release it. Once released, install the app on the target store from the Partner Dashboard.
 
-#### Local Development
-
-[The Shopify CLI](https://shopify.dev/docs/apps/tools/cli) connects to an app in your Partners dashboard. It provides environment variables and runs commands in parallel.
-
-You can develop locally using your preferred package manager. Run one of the following commands from the root of your app.
-
-Using yarn:
+## Local development
 
 ```shell
-yarn dev
+shopify app dev
 ```
 
-Using npm:
-
-```shell
-npm run dev
-```
-
-Using pnpm:
-
-```shell
-pnpm run dev
-```
-
-Open the URL generated in your console. Once you grant permission to the app, you can start development (such as generating extensions).
-
-## Developer resources
-
-- [Introduction to Shopify apps](https://shopify.dev/docs/apps/getting-started)
-- [App extensions](https://shopify.dev/docs/apps/build/app-extensions)
-- [Extension only apps](https://shopify.dev/docs/apps/build/app-extensions/build-extension-only-app)
-- [Shopify CLI](https://shopify.dev/docs/apps/tools/cli)
+The CLI will connect to your app, open a tunnel, and load the extension in your dev store's App Home.
