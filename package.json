@@ -1,0 +1,24 @@
+{
+  "name": "product-media-auditor-hundt",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "scripts": {
+    "shopify": "shopify",
+    "build": "shopify app build",
+    "dev": "shopify app dev",
+    "info": "shopify app info",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy"
+  },
+  "dependencies": {
+    "@shopify/ui-extensions": "2026.7.0-rc.5"
+  },
+  "trustedDependencies": [
+    "@shopify/plugin-cloudflare"
+  ],
+  "author": "darrenhundt",
+  "private": true,
+  "workspaces": [
+    "extensions/*"
+  ]
+}
